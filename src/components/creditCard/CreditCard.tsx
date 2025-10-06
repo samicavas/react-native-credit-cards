@@ -12,7 +12,7 @@ import { Props } from './props';
 import { styles } from './CreditCard.style';
 import { FlipCard } from '../common/FlipCard';
 import { CustomFlipCard } from '../common/CustomFlipCard';
-import { getCardTheme } from '../../utils/cardThemes';
+import { getCardTheme, getCardThemeWithCustom } from '../../utils/cardThemes';
 import { getCardType } from '../../utils/cardUtils';
 
 export const CreditCard = ({
@@ -23,6 +23,7 @@ export const CreditCard = ({
   isBackVisible = false,
   cardType,
   customTheme,
+  customCardThemes,
   labels,
   flipAnimation,
   useCustomFlipCard = false,
@@ -56,12 +57,11 @@ export const CreditCard = ({
   }, [finalCardType, animationProgress, flipConfig.duration]);
 
   // Theme'i al ve custom theme ile merge et
-  const baseTheme = getCardTheme(finalCardType);
-  const currentTheme = {
-    gradient: customTheme?.gradient || baseTheme.gradient,
-    textColor: customTheme?.textColor || baseTheme.textColor,
-    name: baseTheme.name,
-  };
+  const currentTheme = getCardThemeWithCustom(
+    finalCardType,
+    customCardThemes,
+    customTheme
+  );
 
   // Labels
   const cardLabels = {

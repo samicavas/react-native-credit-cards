@@ -1,4 +1,4 @@
-import { CardType } from '../components/creditCard/props';
+import { CardType, CustomCardTheme } from '../components/creditCard/props';
 
 export interface CardTheme {
   gradient: {
@@ -73,4 +73,32 @@ export const cardThemes: Record<CardType, CardTheme> = {
  */
 export const getCardTheme = (cardType: CardType): CardTheme => {
   return cardThemes[cardType];
+};
+
+/**
+ * Get theme for card type with custom overrides
+ */
+export const getCardThemeWithCustom = (
+  cardType: CardType, 
+  customCardThemes?: Partial<Record<CardType, CustomCardTheme>>,
+  singleCustomTheme?: CustomCardTheme
+): CardTheme => {
+  const defaultTheme = cardThemes[cardType];
+  
+  // First apply card-type specific custom theme
+  const cardTypeCustomTheme = customCardThemes?.[cardType];
+  
+  // Then apply single custom theme (this takes precedence)
+  const finalTheme: CardTheme = {
+    ...defaultTheme,
+    ...cardTypeCustomTheme,
+    ...singleCustomTheme,
+    gradient: {
+      ...defaultTheme.gradient,
+      ...cardTypeCustomTheme?.gradient,
+      ...singleCustomTheme?.gradient,
+    }
+  };
+  
+  return finalTheme;
 };

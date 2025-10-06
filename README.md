@@ -111,6 +111,43 @@ const App = () => {
 };
 ```
 
+### Custom Themes by Card Type
+
+You can override themes for specific card types:
+
+```tsx
+import React from 'react';
+import { CreditCard } from 'react-native-credit-cards';
+
+const App = () => {
+  const customCardThemes = {
+    visa: {
+      gradient: { start: '#FF6B6B', end: '#FF8E8E' },
+      textColor: '#FFFFFF'
+    },
+    mastercard: {
+      gradient: { start: '#4ECDC4', end: '#44A08D' },
+      textColor: '#FFFFFF'
+    },
+    amex: {
+      gradient: { start: '#A8E6CF', end: '#88D8A3' },
+      textColor: '#333333'
+    }
+  };
+
+  return (
+    <CreditCard
+      cardNumber="4111111111111111"
+      cardHolderName="John Doe"
+      expiry="12/25"
+      cvc="123"
+      customCardThemes={customCardThemes}
+      autoDetectCardType={true}
+    />
+  );
+};
+```
+
 ### Credit Card Form
 
 ```tsx
@@ -292,6 +329,7 @@ const PaymentForm = () => {
 | `cardType` | `CardType` | `undefined` | Force specific card type |
 | `autoDetectCardType` | `boolean` | `true` | Auto-detect card type from number |
 | `customTheme` | `CustomCardTheme` | `undefined` | Custom colors for the card |
+| `customCardThemes` | `Partial<Record<CardType, CustomCardTheme>>` | `undefined` | Custom themes for specific card types |
 | `labels` | `CardLabels` | `undefined` | Custom labels for card fields |
 | `useCustomFlipCard` | `boolean` | `false` | Use custom reanimated flip instead of react-native-flip-card |
 | `flipAnimation` | `FlipAnimationConfig` | `undefined` | Flip animation configuration |

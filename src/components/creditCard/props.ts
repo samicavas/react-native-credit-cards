@@ -36,6 +36,7 @@ export type Props = Readonly<{
   
   // Customization
   customTheme?: CustomCardTheme;
+  customCardThemes?: Partial<Record<CardType, CustomCardTheme>>;
   labels?: CardLabels;
   
   // Animation configuration  

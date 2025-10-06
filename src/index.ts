@@ -22,7 +22,7 @@ export {
 } from './utils/cardUtils';
 
 // Theme utilities
-export { cardThemes, getCardTheme } from './utils/cardThemes';
+export { cardThemes, getCardTheme, getCardThemeWithCustom } from './utils/cardThemes';
 export type { CardTheme } from './utils/cardThemes';
 
 // Hooks
