@@ -1,0 +1,370 @@
+# React Native Credit Cards
+
+<div align="center">
+  <img src="https://img.shields.io/npm/v/react-native-credit-cards?style=for-the-badge&color=blue" alt="npm version" />
+  <img src="https://img.shields.io/npm/dm/react-native-credit-cards?style=for-the-badge&color=green" alt="npm downloads" />
+  <img src="https://img.shields.io/github/license/samicavas/react-native-credit-cards?style=for-the-badge&color=orange" alt="license" />
+  <img src="https://img.shields.io/badge/TypeScript-Ready-blue?style=for-the-badge&logo=typescript" alt="TypeScript" />
+</div>
+
+<div align="center">
+  <a href="https://buymeacoffee.com/furkansamia" target="_blank">
+    <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20Development-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" />
+  </a>
+</div>
+
+<br />
+
+<div align="center">
+  <h3>🎨 A beautiful and customizable credit card form component for React Native with card flip animation and validation support.</h3>
+</div>
+
+## Features
+
+- 🎨 Beautiful credit card UI with flip animation
+- 💳 Support for 6 major card types (Visa, Mastercard, Amex, Discover, JCB, Diners Club)
+- ✅ Built-in validation utilities
+- 🔄 Real-time card type detection
+- 🎬 Configurable flip animations (horizontal/vertical)
+- 📱 Optimized for React Native & Expo
+- 🎯 Full TypeScript support
+- 🎭 Customizable themes and styling
+- 🎪 Standalone card component (no form required)
+- 🎛️ External flip control with hooks
+
+## Installation
+
+```bash
+npm install react-native-credit-cards
+```
+
+### Dependencies
+
+#### Required
+```bash
+npm install react-native-reanimated
+```
+
+#### Optional (for enhanced features)
+
+**For React Native CLI projects:**
+```bash
+npm install react-native-linear-gradient react-native-flip-card
+cd ios && pod install  # iOS only
+```
+
+**For Expo projects:**
+```bash
+npx expo install expo-linear-gradient
+npm install react-native-flip-card
+```
+
+**Note:** The library works without optional dependencies but with reduced visual effects (fallback to simple animations).
+
+## Usage
+
+### Standalone Credit Card
+
+```tsx
+import React from 'react';
+import { CreditCard } from 'react-native-credit-cards';
+
+const App = () => {
+  return (
+    <CreditCard
+      cardNumber="4111111111111111"
+      cardHolderName="John Doe"
+      expiry="12/25"
+      cvc="123"
+    />
+  );
+};
+```
+
+### Custom Theme
+
+```tsx
+import React from 'react';
+import { CreditCard } from 'react-native-credit-cards';
+
+const App = () => {
+  return (
+    <CreditCard
+      cardNumber="5555555555554444"
+      cardHolderName="Jane Smith"
+      expiry="06/27"
+      cvc="456"
+      customTheme={{
+        gradient: {
+          start: '#FF6B6B',
+          end: '#4ECDC4'
+        },
+        textColor: '#FFFFFF'
+      }}
+      labels={{
+        cardholderName: 'CARD HOLDER',
+        expiry: 'VALID THRU',
+        cvc: 'CVV'
+      }}
+    />
+  );
+};
+```
+
+### Credit Card Form
+
+```tsx
+import React, { useState } from 'react';
+import { CreditCardForm } from 'react-native-credit-cards';
+
+const App = () => {
+  const [values, setValues] = useState({
+    cardNumber: '',
+    cardHolderName: '',
+    expiry: '',
+    cvc: '',
+  });
+
+  const handleChange = (field: string) => (value: string) => {
+    setValues(prev => ({ ...prev, [field]: value }));
+  };
+
+  return (
+    <CreditCardForm
+      values={values}
+      handleChange={handleChange}
+    />
+  );
+};
+```
+
+### Custom Form with Card Flip Control
+
+```tsx
+import React, { useState } from 'react';
+import { View, TextInput } from 'react-native';
+import { CreditCard, useCreditCardFlip } from 'react-native-credit-cards';
+
+const CustomForm = () => {
+  const [values, setValues] = useState({
+    cardNumber: '',
+    cardHolderName: '',
+    expiry: '',
+    cvc: '',
+  });
+
+  const { isBackVisible, showBack, showFront } = useCreditCardFlip();
+
+  return (
+    <View>
+      <CreditCard
+        cardNumber={values.cardNumber}
+        cardHolderName={values.cardHolderName}
+        expiry={values.expiry}
+        cvc={values.cvc}
+        isBackVisible={isBackVisible}
+      />
+      
+      {/* Your custom form inputs */}
+      <TextInput
+        placeholder="CVC"
+        onFocus={showBack}    // Show back when CVC focused
+        onBlur={showFront}    // Show front when CVC loses focus
+        onChangeText={(text) => setValues(prev => ({...prev, cvc: text}))}
+      />
+    </View>
+  );
+};
+```
+
+### Custom Flip Animations
+
+You can customize flip animations with the `flipAnimation` prop:
+
+```tsx
+import React, { useState } from 'react';
+import { CreditCard } from 'react-native-credit-cards';
+
+const AnimatedCard = () => {
+  const [isBackVisible, setIsBackVisible] = useState(false);
+
+  return (
+    <CreditCard
+      cardNumber="4111111111111111"
+      cardHolderName="John Doe"
+      expiry="12/25"
+      cvc="123"
+      isBackVisible={isBackVisible}
+      
+      // Use custom flip animation (react-native-reanimated)
+      useCustomFlipCard={true}
+      flipAnimation={{
+        duration: 600,          // Animation duration in ms
+        friction: 8,            // Spring friction (higher = less bouncy)
+        perspective: 1200,      // 3D perspective
+        flipHorizontal: true,   // Horizontal flip
+        flipVertical: false,    // Vertical flip
+      }}
+    />
+  );
+};
+```
+
+### Vertical Flip Animation
+
+```tsx
+<CreditCard
+  cardNumber="5555555555554444"
+  cardHolderName="Jane Smith"
+  expiry="06/27"
+  cvc="456"
+  isBackVisible={isBackVisible}
+  
+  useCustomFlipCard={true}
+  flipAnimation={{
+    duration: 800,
+    friction: 4,
+    perspective: 1500,
+    flipHorizontal: false,
+    flipVertical: true,        // Vertical flip animation
+  }}
+/>
+```
+
+### With Formik
+
+```tsx
+import React from 'react';
+import { Formik } from 'formik';
+import { CreditCardForm } from 'react-native-credit-cards';
+
+const PaymentForm = () => {
+  return (
+    <Formik
+      initialValues={{
+        cardNumber: '',
+        cardHolderName: '',
+        expiry: '',
+        cvc: '',
+      }}
+      onSubmit={(values) => {
+        console.log(values);
+      }}
+    >
+      {({ values, errors, touched, handleChange, handleBlur }) => (
+        <CreditCardForm
+          values={values}
+          errors={errors}
+          touched={touched}
+          handleChange={handleChange}
+          handleBlur={handleBlur}
+        />
+      )}
+    </Formik>
+  );
+};
+```
+
+## API Reference
+
+### CreditCardForm Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `values` | `object` | `undefined` | Form values object |
+| `errors` | `object` | `undefined` | Form errors object |
+| `touched` | `object` | `undefined` | Form touched fields object |
+| `handleChange` | `function` | `undefined` | Field change handler |
+| `handleBlur` | `function` | `undefined` | Field blur handler |
+| `disabled` | `boolean` | `false` | Disable all inputs |
+| `isBackVisible` | `boolean` | `undefined` | Control card flip externally |
+| `onFlipCard` | `function` | `undefined` | Callback when card should flip |
+
+### CreditCard Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `cardNumber` | `string` | `''` | Card number to display |
+| `cardHolderName` | `string` | `''` | Cardholder name to display |
+| `expiry` | `string` | `''` | Expiry date (MM/YY) |
+| `cvc` | `string` | `''` | CVC code |
+| `isBackVisible` | `boolean` | `false` | Show back of card |
+| `cardType` | `CardType` | `undefined` | Force specific card type |
+| `autoDetectCardType` | `boolean` | `true` | Auto-detect card type from number |
+| `customTheme` | `CustomCardTheme` | `undefined` | Custom colors for the card |
+| `labels` | `CardLabels` | `undefined` | Custom labels for card fields |
+| `useCustomFlipCard` | `boolean` | `false` | Use custom reanimated flip instead of react-native-flip-card |
+| `flipAnimation` | `FlipAnimationConfig` | `undefined` | Flip animation configuration |
+
+### FlipAnimationConfig
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `duration` | `number` | `300` | Animation duration in milliseconds |
+| `friction` | `number` | `8` | Spring friction (higher = less bouncy) |
+| `perspective` | `number` | `1000` | 3D perspective value |
+| `flipHorizontal` | `boolean` | `true` | Enable horizontal flip |
+| `flipVertical` | `boolean` | `false` | Enable vertical flip |
+
+### Supported Card Types
+
+- `visa` - Visa cards (starts with 4)
+- `mastercard` - Mastercard (starts with 5 or 2221-2720)
+- `amex` - American Express (starts with 34 or 37)
+- `discover` - Discover (starts with 6011, 644-649, 65)
+- `jcb` - JCB (starts with 35)
+- `dinersclub` - Diners Club (starts with 300-305, 36, 38)
+- `unknown` - Default card type
+
+## Hooks
+
+### useCreditCardFlip
+
+Hook for managing credit card flip state in custom forms.
+
+```tsx
+const { isBackVisible, showBack, showFront, toggleCard } = useCreditCardFlip();
+```
+
+**Returns:**
+- `isBackVisible` - Current flip state
+- `showBack()` - Show back of card
+- `showFront()` - Show front of card  
+- `toggleCard()` - Toggle between front/back
+- `setIsBackVisible(boolean)` - Set flip state directly
+
+## Utility Functions
+
+The package also exports utility functions for validation and formatting:
+
+```tsx
+import {
+  getCardType,
+  formatCardNumber,
+  formatExpiryDate,
+  validateCardNumber,
+  validateExpiryDate,
+  validateCVC
+} from 'react-native-credit-cards';
+
+// Usage
+const cardType = getCardType('4111111111111111'); // 'visa'
+const formatted = formatCardNumber('4111111111111111'); // '4111 1111 1111 1111'
+const isValid = validateCardNumber('4111111111111111'); // true
+```
+
+## Styling
+
+The components use default styles but can be customized by modifying the style files or creating your own theme.
+
+## Contributing
+
+Contributions are welcome! Please read the contributing guidelines before submitting PRs.
+
+## License
+
+MIT © Sami Çavaş
+
+## Support
+
+If you like this project, please consider giving it a ⭐️ on GitHub!

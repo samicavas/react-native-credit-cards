@@ -1,0 +1,30 @@
+# Source files
+src/
+tsconfig.json
+.eslintrc.json
+
+# Development files
+*.test.*
+*.spec.*
+__tests__/
+.vscode/
+.idea/
+
+# Build tools
+.eslintcache
+*.tsbuildinfo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env*
+
+# Git
+.git/
+.gitignore
