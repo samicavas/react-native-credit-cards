@@ -31,7 +31,6 @@ export const CreditCard = ({
   autoDetectCardType = true,
 }: Props) => {
 
-  // Flip animation configuration
   const flipConfig = {
     duration: flipAnimation?.duration || 300,
     friction: flipAnimation?.friction || 8,
@@ -41,51 +40,45 @@ export const CreditCard = ({
     useNativeFlip: flipAnimation?.useNativeFlip ?? true,
   };
 
-  // Card type detection
   const detectedCardType = autoDetectCardType ? getCardType(cardNumber) : 'unknown';
   const finalCardType = cardType || detectedCardType;
 
-  // Track previous card type for smooth transitions
-  const previousCardTypeRef = useRef<CardType>(finalCardType);
+  // Track previous card type for smooth transitions, başlangıçta unknown olsun
+  const previousCardTypeRef = useRef<CardType>('unknown');
 
   const rotate = useSharedValue(0);
-  const animationProgress = useSharedValue(finalCardType === 'unknown' ? 0 : 1);
+  const animationProgress = useSharedValue(0); // Başlangıçta 0 (unknown/gray)
 
-  // Store previous card type for animations
   const previousCardType = previousCardTypeRef.current;
   
   useEffect(() => {
-    // Card type değiştiğinde animasyon başlat
     if (previousCardTypeRef.current !== finalCardType) {
-      // Animasyon başlat - kart tipine göre
       if (finalCardType === 'unknown') {
-        // Unknown'a dönerken 0'a git
-        animationProgress.value = withTiming(0, { duration: flipConfig.duration * 2 });
+        // Unknown'a geçiş (griye dönüş)
+        animationProgress.value = withTiming(0, { duration: 400 });
       } else {
-        // Diğer tiplerde 1'e git
-        animationProgress.value = withTiming(1, { duration: flipConfig.duration * 2 });
+        // Belirli bir kart tipine geçiş
+        animationProgress.value = withTiming(1, { duration: 400 });
       }
       
-      // Previous type'ı güncelle (animasyon başladıktan sonra)
+      // Animasyon başladıktan sonra referansı güncelle
       setTimeout(() => {
         previousCardTypeRef.current = finalCardType;
-      }, 50); // Küçük delay ile AnimatedLinearGradient'in doğru değerleri almasını sağla
+      }, 100);
     }
-  }, [finalCardType, animationProgress, flipConfig.duration]);  // Theme'i al ve custom theme ile merge et
+  }, [finalCardType, animationProgress]);  
   const currentTheme = getCardThemeWithCustom(
     finalCardType,
     customCardThemes,
     customTheme
   );
 
-  // Labels
   const cardLabels = {
     cardholderName: labels?.cardholderName || 'CARDHOLDER NAME',
     expiry: labels?.expiry || 'EXPIRY',
     cvc: labels?.cvc || 'CVC',
   };
 
-  // Placeholders
   const cardPlaceholders = {
     cardNumber: placeholders?.cardNumber || '•••• •••• •••• ••••',
     cardHolderName: placeholders?.cardHolderName || 'CARDHOLDER NAME',
@@ -115,8 +108,8 @@ export const CreditCard = ({
 
 
   const formatCVCNumberWithMask = (raw: string): string => {
-    const clean = raw.replace(/\D/g, ''); // sadece rakam
-    return (clean + '•••').slice(0, 3); // 3
+    const clean = raw.replace(/\D/g, '');
+    return (clean + '•••').slice(0, 3);
   };
 
   const renderCardLogo = (cardType: CardType) => {
@@ -133,7 +126,7 @@ export const CreditCard = ({
       maestro: require('../../assets/images/maestro.png'),
       rupay: require('../../assets/images/rupay.png'),
       troy: require('../../assets/images/troy.png'),
-      electron: require('../../assets/images/visa.png'), // Visa Electron - Visa logosunu kullan
+      electron: require('../../assets/images/visa.png'), 
       unknown: null,
     };
 
@@ -158,7 +151,11 @@ export const CreditCard = ({
     const grouped = full.match(/.{1,4}/g) || [];
 
     return grouped.map((group, groupIndex) => (
-      <View key={groupIndex} style={{ flexDirection: 'row', marginRight: 8 }}>
+      <View key={groupIndex} style={{ 
+        flexDirection: 'row', 
+        marginRight: 8,
+        alignItems: 'center', // Center alignment
+      }}>
         {group.split('').map((char, index) => (
           <Text
             key={index}
@@ -207,7 +204,7 @@ export const CreditCard = ({
               />
               {renderCardLogo(finalCardType)}
             </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginLeft: 24 }}>
+            <View style={styles.cardNumberContainer}>
               {renderCardNumberMasked(cardNumber)}
             </View>
             <View style={styles.bottomRow}>

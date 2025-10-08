@@ -9,7 +9,6 @@ import { getCardType, formatExpiryDate } from '../../utils/cardUtils';
 const CreditCardForm = (props: Readonly<Props>) => {
   const [internalBackVisible, setInternalBackVisible] = useState(false);
 
-  // Card flip control - use external prop if provided, otherwise use internal state
   const isBackVisible = props.isBackVisible !== undefined ? props.isBackVisible : internalBackVisible;
   
   const handleFlipCard = (isBack: boolean) => {
@@ -20,7 +19,6 @@ const CreditCardForm = (props: Readonly<Props>) => {
     }
   };
 
-  // Formik values kullanılacak, local state yerine
   const cardNumber = props.values?.cardNumber || '';
   const cardHolderName = props.values?.cardHolderName || '';
   const expiry = props.values?.expiry || '';

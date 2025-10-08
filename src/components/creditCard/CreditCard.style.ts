@@ -23,6 +23,8 @@ export const styles = StyleSheet.create({
   },
   logo: {
     height: 40,
+    width: undefined, // Aspect ratio'yu koru
+    maxWidth: 80, // Maksimum genişlik limiti
     marginTop: 16,
   },
   logo2: {
@@ -33,7 +35,7 @@ export const styles = StyleSheet.create({
   chip: {
     width: 60,
     marginTop: 16,
-    height: 30,
+    height: 40,
   },
   number: {
     marginHorizontal: 16,
@@ -94,7 +96,16 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     width: 14, // sabit genişlik
     textAlign: 'center',
+    lineHeight: 20, // Line height eklendi
     // color will be set dynamically
+  },
+  cardNumberContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginLeft: 24,
+    marginTop: 8,
+    alignItems: 'center',
+    minHeight: 24, // Minimum yükseklik
   },
 
   cvcText: {

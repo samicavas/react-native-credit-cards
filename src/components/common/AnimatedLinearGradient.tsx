@@ -56,15 +56,15 @@ export const AnimatedLinearGradient: React.FC<AnimatedLinearGradientProps> = ({
   children,
 }) => {
   const animatedProps = useAnimatedProps(() => {
-    // Determine source and target colors based on card types
+    // Her zaman unknown'dan başla, kart tipine geçiş yap
+    const unknownTheme = cardThemes.unknown;
     const currentTheme = cardThemes[cardType];
-    const prevTheme = previousCardType ? cardThemes[previousCardType] : cardThemes.unknown;
     
-    // If custom colors provided, use them for current card type
+    // Custom colors varsa kullan, yoksa theme'den al
     const targetColors = customColors || currentTheme.gradient;
-    const sourceColors = prevTheme.gradient;
+    const sourceColors = unknownTheme.gradient; // Her zaman unknown'dan başla
     
-    // Create smooth transition between previous and current card type
+    // Smooth transition between unknown (gray) and card type
     const startColor = interpolateColor(
       animationProgress.value,
       [0, 1],
