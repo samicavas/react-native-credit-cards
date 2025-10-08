@@ -49,23 +49,29 @@ export const CreditCard = ({
   const previousCardTypeRef = useRef<CardType>(finalCardType);
 
   const rotate = useSharedValue(0);
-  const animationProgress = useSharedValue(0);
+  const animationProgress = useSharedValue(finalCardType === 'unknown' ? 0 : 1);
 
   // Store previous card type for animations
   const previousCardType = previousCardTypeRef.current;
-
+  
   useEffect(() => {
     // Card type değiştiğinde animasyon başlat
     if (previousCardTypeRef.current !== finalCardType) {
-      // Previous type'ı güncelle
-      previousCardTypeRef.current = finalCardType;
-
-      // Animasyon başlat - her zaman smooth transition
-      animationProgress.value = withTiming(1, { duration: flipConfig.duration * 2 });
+      // Animasyon başlat - kart tipine göre
+      if (finalCardType === 'unknown') {
+        // Unknown'a dönerken 0'a git
+        animationProgress.value = withTiming(0, { duration: flipConfig.duration * 2 });
+      } else {
+        // Diğer tiplerde 1'e git
+        animationProgress.value = withTiming(1, { duration: flipConfig.duration * 2 });
+      }
+      
+      // Previous type'ı güncelle (animasyon başladıktan sonra)
+      setTimeout(() => {
+        previousCardTypeRef.current = finalCardType;
+      }, 50); // Küçük delay ile AnimatedLinearGradient'in doğru değerleri almasını sağla
     }
-  }, [finalCardType, animationProgress, flipConfig.duration]);
-
-  // Theme'i al ve custom theme ile merge et
+  }, [finalCardType, animationProgress, flipConfig.duration]);  // Theme'i al ve custom theme ile merge et
   const currentTheme = getCardThemeWithCustom(
     finalCardType,
     customCardThemes,

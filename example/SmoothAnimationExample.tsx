@@ -28,10 +28,11 @@ export const SmoothAnimationExample = () => {
       
       <View style={styles.examples}>
         <Text style={styles.exampleTitle}>Try these examples:</Text>
-        <Text style={styles.example}>• Type "4343" → See Visa animation</Text>
-        <Text style={styles.example}>• Type "5555" → See Mastercard animation</Text>
-        <Text style={styles.example}>• Type "3782" → See Amex animation</Text>
-        <Text style={styles.example}>• Delete all → See smooth return to default</Text>
+        <Text style={styles.example}>• Type "4343" → See Visa animation (Purple)</Text>
+        <Text style={styles.example}>• Type "5555" → See Mastercard animation (Black)</Text>
+        <Text style={styles.example}>• Type "3782" → See Amex animation (Silver)</Text>
+        <Text style={styles.example}>• Delete all → See smooth return to gray</Text>
+        <Text style={styles.example}>• Try "9792" → Troy (Teal) animation</Text>
       </View>
     </View>
   );

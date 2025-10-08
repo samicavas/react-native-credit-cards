@@ -22,8 +22,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   logo: {
-    width: 60,
-    height: 20,
+    height: 40,
     marginTop: 16,
   },
   logo2: {
