@@ -1,5 +1,5 @@
 // CreditCard.tsx
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { View, Text, Image } from 'react-native';
 import {
   useSharedValue,
@@ -8,7 +8,7 @@ import {
   interpolate,
 } from 'react-native-reanimated';
 import { AnimatedLinearGradient } from '../common/AnimatedLinearGradient';
-import { Props } from './props';
+import { Props, CardType } from './props';
 import { styles } from './CreditCard.style';
 import { FlipCard } from '../common/FlipCard';
 import { CustomFlipCard } from '../common/CustomFlipCard';
@@ -25,6 +25,7 @@ export const CreditCard = ({
   customTheme,
   customCardThemes,
   labels,
+  placeholders,
   flipAnimation,
   useCustomFlipCard = false,
   autoDetectCardType = true,
@@ -44,14 +45,22 @@ export const CreditCard = ({
   const detectedCardType = autoDetectCardType ? getCardType(cardNumber) : 'unknown';
   const finalCardType = cardType || detectedCardType;
 
+  // Track previous card type for smooth transitions
+  const previousCardTypeRef = useRef<CardType>(finalCardType);
+
   const rotate = useSharedValue(0);
   const animationProgress = useSharedValue(0);
 
+  // Store previous card type for animations
+  const previousCardType = previousCardTypeRef.current;
+
   useEffect(() => {
-    if (finalCardType === 'unknown') {
-      animationProgress.value = withTiming(0, { duration: flipConfig.duration * 2 });
-    } else {
-      // Kart tipi değiştiğinde yumuşak geçiş
+    // Card type değiştiğinde animasyon başlat
+    if (previousCardTypeRef.current !== finalCardType) {
+      // Previous type'ı güncelle
+      previousCardTypeRef.current = finalCardType;
+
+      // Animasyon başlat - her zaman smooth transition
       animationProgress.value = withTiming(1, { duration: flipConfig.duration * 2 });
     }
   }, [finalCardType, animationProgress, flipConfig.duration]);
@@ -68,6 +77,14 @@ export const CreditCard = ({
     cardholderName: labels?.cardholderName || 'CARDHOLDER NAME',
     expiry: labels?.expiry || 'EXPIRY',
     cvc: labels?.cvc || 'CVC',
+  };
+
+  // Placeholders
+  const cardPlaceholders = {
+    cardNumber: placeholders?.cardNumber || '•••• •••• •••• ••••',
+    cardHolderName: placeholders?.cardHolderName || 'CARDHOLDER NAME',
+    expiry: placeholders?.expiry || 'MM/YY',
+    cvc: placeholders?.cvc || '•••',
   };
 
 
@@ -96,6 +113,36 @@ export const CreditCard = ({
     return (clean + '•••').slice(0, 3); // 3
   };
 
+  const renderCardLogo = (cardType: CardType) => {
+    if (cardType === 'unknown') return null;
+
+    const logoSources: Record<CardType, any> = {
+      visa: require('../../assets/images/visa.png'),
+      mastercard: require('../../assets/images/mastercard.png'),
+      amex: require('../../assets/images/amex.png'),
+      discover: require('../../assets/images/discover.png'),
+      jcb: require('../../assets/images/jcb.png'),
+      dinersclub: require('../../assets/images/dinersclub.png'),
+      unionpay: require('../../assets/images/unionpay.png'),
+      maestro: require('../../assets/images/maestro.png'),
+      rupay: require('../../assets/images/rupay.png'),
+      troy: require('../../assets/images/troy.png'),
+      electron: require('../../assets/images/visa.png'), // Visa Electron - Visa logosunu kullan
+      unknown: null,
+    };
+
+    const logoSource = logoSources[cardType];
+    if (!logoSource) return null;
+
+    return (
+      <Image
+        source={logoSource}
+        style={styles.logo}
+        resizeMode="contain"
+      />
+    );
+  };
+
   const renderCardNumberMasked = (cardNumber: string) => {
     const clean = cardNumber.replace(/\D/g, '');
     const maxLength = 16;
@@ -122,7 +169,7 @@ export const CreditCard = ({
   };
 
   const FlipCardComponent = useCustomFlipCard ? CustomFlipCard : FlipCard;
-  
+
   return (
     <View style={styles.container}>
       <FlipCardComponent
@@ -137,6 +184,7 @@ export const CreditCard = ({
         <View style={[styles.card]}>
           <AnimatedLinearGradient
             cardType={finalCardType}
+            previousCardType={previousCardTypeRef.current}
             animationProgress={animationProgress}
             customColors={currentTheme.gradient}
             start={{ x: 0, y: 0 }}
@@ -151,18 +199,7 @@ export const CreditCard = ({
                 style={styles.chip}
                 resizeMode="contain"
               />
-              {finalCardType === "unknown" ? (
-                null
-              ) :
-                <Image
-                  source={
-                    finalCardType === 'visa'
-                      ? require('../../assets/images/visa.png')
-                      : require('../../assets/images/master.png')
-                  }
-                  style={finalCardType === 'mastercard' ? styles.logo2 : styles.logo}
-                  resizeMode="contain"
-                />}
+              {renderCardLogo(finalCardType)}
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginLeft: 24 }}>
               {renderCardNumberMasked(cardNumber)}
@@ -171,7 +208,7 @@ export const CreditCard = ({
               <Text style={[
                 styles.name,
                 { color: currentTheme.textColor }
-              ]}>{cardHolderName.toUpperCase() || cardLabels.cardholderName.toUpperCase()}</Text>
+              ]}>{cardHolderName.toUpperCase() || cardPlaceholders.cardHolderName.toUpperCase()}</Text>
               <View>
                 <Text style={[
                   styles.expiryTitle,
@@ -180,7 +217,7 @@ export const CreditCard = ({
                 <Text style={[
                   styles.expiry,
                   { color: currentTheme.textColor }
-                ]}>{expiry || 'MM/YY'}</Text>
+                ]}>{expiry || cardPlaceholders.expiry}</Text>
               </View>
             </View>
           </AnimatedLinearGradient>
@@ -188,6 +225,7 @@ export const CreditCard = ({
         <View style={[styles.card]}>
           <AnimatedLinearGradient
             cardType={finalCardType}
+            previousCardType={previousCardType}
             animationProgress={animationProgress}
             customColors={currentTheme.gradient}
             start={{ x: 0, y: 0 }}

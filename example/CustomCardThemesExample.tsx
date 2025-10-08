@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Button, StyleSheet, Text } from 'react-native';
-import { CreditCard } from '../src';
+import { CreditCard } from 'react-native-credit-cards';
 
 export const CustomCardThemesExample = () => {
   const [isBackVisible, setIsBackVisible] = useState(false);

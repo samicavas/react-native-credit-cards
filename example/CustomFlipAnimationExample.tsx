@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Button, StyleSheet } from 'react-native';
-import { CreditCard } from '../src';
+import { CreditCard } from 'react-native-credit-cards';
 
 export const CustomFlipAnimationExample = () => {
   const [isBackVisible, setIsBackVisible] = useState(false);

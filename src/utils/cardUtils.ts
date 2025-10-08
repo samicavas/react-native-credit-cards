@@ -2,29 +2,57 @@ import { CardType } from '../components/creditCard/props';
 
 /**
  * Determines the card type based on card number
+ * Detection order is important to avoid conflicts between card types
  */
 export const getCardType = (cardNumber: string): CardType => {
   const sanitized = cardNumber.replace(/\s+/g, '');
 
-  // Visa: starts with 4
-  if (/^4[0-9]{0,}$/.test(sanitized)) return 'visa';
+  // Check more specific patterns first to avoid conflicts
   
-  // Mastercard: starts with 5[1-5] or 2[2-7]
-  if (/^5[1-5]/.test(sanitized) || /^2(2[2-9]|[3-6][0-9]|7[01]|720)/.test(sanitized)) return 'mastercard';
+  // Troy: starts with 9792 (Turkey specific)
+  if (/^9792/.test(sanitized)) return 'troy';
+  
+  // Visa Electron: starts with 4026, 417500, 4405, 4508, 4844, 4913, 4917
+  if (/^4026/.test(sanitized) || /^417500/.test(sanitized) || /^4405/.test(sanitized) ||
+      /^4508/.test(sanitized) || /^4844/.test(sanitized) || /^491[37]/.test(sanitized)) return 'electron';
   
   // American Express: starts with 34 or 37
   if (/^3[47]/.test(sanitized)) return 'amex';
+  
+  // JCB: starts with 35 or 2131 or 1800
+  if (/^35/.test(sanitized) || /^2131/.test(sanitized) || /^1800/.test(sanitized)) return 'jcb';
+  
+  // Diners Club: starts with 30[0-5], 36, 38
+  if (/^30[0-5]/.test(sanitized) || /^3[68]/.test(sanitized)) return 'dinersclub';
   
   // Discover: starts with 6011, 622126-622925, 644-649, or 65
   if (/^6011/.test(sanitized) || /^62212[6-9]/.test(sanitized) || /^6221[3-9]/.test(sanitized) || 
       /^622[2-8]/.test(sanitized) || /^6229[01]/.test(sanitized) || /^62292[0-5]/.test(sanitized) ||
       /^64[4-9]/.test(sanitized) || /^65/.test(sanitized)) return 'discover';
   
-  // JCB: starts with 35 or 2131 or 1800
-  if (/^35/.test(sanitized) || /^2131/.test(sanitized) || /^1800/.test(sanitized)) return 'jcb';
+  // UnionPay: starts with 62 (but not Discover ranges), 88
+  if (/^88/.test(sanitized)) return 'unionpay';
+  if (/^62/.test(sanitized)) {
+    // Check if it's not in Discover ranges
+    if (!/^62212[6-9]/.test(sanitized) && !/^6221[3-9]/.test(sanitized) && 
+        !/^622[2-8]/.test(sanitized) && !/^6229[01]/.test(sanitized) && 
+        !/^62292[0-5]/.test(sanitized)) {
+      return 'unionpay';
+    }
+  }
   
-  // Diners Club: starts with 30[0-5], 36, 38, or 54-55
-  if (/^30[0-5]/.test(sanitized) || /^3[68]/.test(sanitized) || /^5[45]/.test(sanitized)) return 'dinersclub';
+  // RuPay: starts with 60, 6521, 6522
+  if (/^60/.test(sanitized) || /^652[12]/.test(sanitized)) return 'rupay';
+  
+  // Maestro: starts with 50, 56-58, 6304, 6759, 6761, 6762, 6763
+  if (/^50/.test(sanitized) || /^5[6-8]/.test(sanitized) ||
+      /^6304/.test(sanitized) || /^675[9]/.test(sanitized) || /^676[1-3]/.test(sanitized)) return 'maestro';
+  
+  // Mastercard: starts with 5[1-5] or 2[2-7]
+  if (/^5[1-5]/.test(sanitized) || /^2(2[2-9]|[3-6][0-9]|7[01]|720)/.test(sanitized)) return 'mastercard';
+  
+  // Visa: starts with 4 (check last to avoid conflict with Electron)
+  if (/^4/.test(sanitized)) return 'visa';
 
   return 'unknown';
 };

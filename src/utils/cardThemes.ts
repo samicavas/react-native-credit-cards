@@ -20,51 +20,91 @@ export const cardThemes: Record<CardType, CardTheme> = {
   },
   visa: {
     gradient: {
-      start: '#1A237E',
-      end: '#3949AB',
+      start: '#6f109b',
+      end: '#000000',
     },
     textColor: '#FFFFFF',
     name: 'Visa'
   },
   mastercard: {
     gradient: {
-      start: '#FF6B35',
-      end: '#F7931E',
+      start: '#000000',
+      end: '#6a6e72',
     },
     textColor: '#FFFFFF',
     name: 'Mastercard'
   },
   amex: {
     gradient: {
-      start: '#006FCF',
-      end: '#016FD0',
+      start: '#808080',
+      end: '#d3d1d1',
     },
-    textColor: '#FFFFFF',
+    textColor: '#000000',
     name: 'American Express'
   },
   discover: {
     gradient: {
-      start: '#FF6000',
-      end: '#FF9500',
+      start: '#7be6ff',
+      end: '#d9a7ea',
     },
-    textColor: '#FFFFFF',
+    textColor: '#22276b',
     name: 'Discover'
   },
   jcb: {
     gradient: {
-      start: '#0E4C96',
-      end: '#1976D2',
+      start: '#0e295e',
+      end: '#134bbc',
     },
     textColor: '#FFFFFF',
     name: 'JCB'
   },
   dinersclub: {
     gradient: {
-      start: '#0072CE',
-      end: '#004A8C',
+      start: '#513b2d',
+      end: '#ceb7aa',
     },
     textColor: '#FFFFFF',
     name: 'Diners Club'
+  },
+  unionpay: {
+    gradient: {
+      start: '#d6c25c',
+      end: '#f7e89f',
+    },
+    textColor: '#a53f20',
+    name: 'UnionPay'
+  },
+  maestro: {
+    gradient: {
+      start: '#155b2a',
+      end: '#4aa361',
+    },
+    textColor: '#FFFFFF',
+    name: 'Maestro'
+  },
+  electron: {
+    gradient: {
+      start: '#0e6689',
+      end: '#10b259',
+    },
+    textColor: '#FFFFFF',
+    name: 'Electron'
+  },
+  rupay: {
+    gradient: {
+      start: '#04273d',
+      end: '#409de2',
+    },
+    textColor: '#FFFFFF',
+    name: 'Rupay'
+  },
+  troy: {
+    gradient: {
+      start: '#13878c',
+      end: '#75c1cd',
+    },
+    textColor: '#2e3192',
+    name: 'Troy'
   }
 };
 
@@ -79,15 +119,15 @@ export const getCardTheme = (cardType: CardType): CardTheme => {
  * Get theme for card type with custom overrides
  */
 export const getCardThemeWithCustom = (
-  cardType: CardType, 
+  cardType: CardType,
   customCardThemes?: Partial<Record<CardType, CustomCardTheme>>,
   singleCustomTheme?: CustomCardTheme
 ): CardTheme => {
   const defaultTheme = cardThemes[cardType];
-  
+
   // First apply card-type specific custom theme
   const cardTypeCustomTheme = customCardThemes?.[cardType];
-  
+
   // Then apply single custom theme (this takes precedence)
   const finalTheme: CardTheme = {
     ...defaultTheme,
@@ -99,6 +139,6 @@ export const getCardThemeWithCustom = (
       ...singleCustomTheme?.gradient,
     }
   };
-  
+
   return finalTheme;
 };

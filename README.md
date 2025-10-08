@@ -22,7 +22,7 @@
 ## Features
 
 - 🎨 Beautiful credit card UI with flip animation
-- 💳 Support for 6 major card types (Visa, Mastercard, Amex, Discover, JCB, Diners Club)
+- 💳 Support for 11 major card types with logos (Visa, Mastercard, Amex, Discover, JCB, Diners Club, UnionPay, Maestro, RuPay, Troy, Electron)
 - ✅ Built-in validation utilities
 - 🔄 Real-time card type detection
 - 🎬 Configurable flip animations (horizontal/vertical)
@@ -146,6 +146,69 @@ const App = () => {
     />
   );
 };
+```
+
+### Custom Placeholders
+
+You can customize placeholder text for empty fields:
+
+```tsx
+import React from 'react';
+import { CreditCard } from 'react-native-credit-cards';
+
+const App = () => {
+  return (
+    <CreditCard
+      cardNumber=""
+      cardHolderName=""
+      expiry=""
+      cvc=""
+      placeholders={{
+        cardNumber: 'XXXX XXXX XXXX XXXX',
+        cardHolderName: 'YOUR NAME HERE',
+        expiry: 'MM/YY',
+        cvc: 'XXX'
+      }}
+      labels={{
+        cardholderName: 'CARDHOLDER',
+        expiry: 'VALID THRU',
+        cvc: 'CVV'
+      }}
+    />
+  );
+};
+```
+
+### Multi-language Support
+
+```tsx
+// Turkish example
+<CreditCard
+  placeholders={{
+    cardHolderName: 'KART SAHİBİ ADI',
+    expiry: 'AA/YY',
+    cvc: 'CVV'
+  }}
+  labels={{
+    cardholderName: 'KART SAHİBİ',
+    expiry: 'SON KULLANMA',
+    cvc: 'CVV'
+  }}
+/>
+
+// French example
+<CreditCard
+  placeholders={{
+    cardHolderName: 'NOM DU TITULAIRE',
+    expiry: 'MM/AA',
+    cvc: 'CVC'
+  }}
+  labels={{
+    cardholderName: 'TITULAIRE DE LA CARTE',
+    expiry: 'DATE D\'EXPIRATION',
+    cvc: 'CVC'
+  }}
+/>
 ```
 
 ### Credit Card Form
@@ -331,6 +394,7 @@ const PaymentForm = () => {
 | `customTheme` | `CustomCardTheme` | `undefined` | Custom colors for the card |
 | `customCardThemes` | `Partial<Record<CardType, CustomCardTheme>>` | `undefined` | Custom themes for specific card types |
 | `labels` | `CardLabels` | `undefined` | Custom labels for card fields |
+| `placeholders` | `CardPlaceholders` | `undefined` | Custom placeholder text for empty fields |
 | `useCustomFlipCard` | `boolean` | `false` | Use custom reanimated flip instead of react-native-flip-card |
 | `flipAnimation` | `FlipAnimationConfig` | `undefined` | Flip animation configuration |
 
@@ -344,15 +408,39 @@ const PaymentForm = () => {
 | `flipHorizontal` | `boolean` | `true` | Enable horizontal flip |
 | `flipVertical` | `boolean` | `false` | Enable vertical flip |
 
+### CardLabels
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `cardholderName` | `string` | `'CARDHOLDER NAME'` | Label for cardholder name field |
+| `expiry` | `string` | `'EXPIRY'` | Label for expiry date field |
+| `cvc` | `string` | `'CVC'` | Label for CVC field |
+
+### CardPlaceholders
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `cardNumber` | `string` | `'•••• •••• •••• ••••'` | Placeholder for empty card number |
+| `cardHolderName` | `string` | `'CARDHOLDER NAME'` | Placeholder for empty cardholder name |
+| `expiry` | `string` | `'MM/YY'` | Placeholder for empty expiry date |
+| `cvc` | `string` | `'•••'` | Placeholder for empty CVC |
+
 ### Supported Card Types
 
-- `visa` - Visa cards (starts with 4)
-- `mastercard` - Mastercard (starts with 5 or 2221-2720)
-- `amex` - American Express (starts with 34 or 37)
-- `discover` - Discover (starts with 6011, 644-649, 65)
-- `jcb` - JCB (starts with 35)
-- `dinersclub` - Diners Club (starts with 300-305, 36, 38)
+- `visa` - Visa cards (starts with 4) ✅ *Logo included*
+- `mastercard` - Mastercard (starts with 5[1-5] or 2221-2720) ✅ *Logo included*
+- `amex` - American Express (starts with 34 or 37) ✅ *Logo included*
+- `discover` - Discover (starts with 6011, 622126-622925, 644-649, 65) ✅ *Logo included*
+- `jcb` - JCB (starts with 35, 2131, 1800) ✅ *Logo included*
+- `dinersclub` - Diners Club (starts with 300-305, 36, 38) ✅ *Logo included*
+- `unionpay` - UnionPay (starts with 62, 88) ✅ *Logo included*
+- `maestro` - Maestro (starts with 50, 56-58, 6304, 6759, 6761-6763) ✅ *Logo included*
+- `rupay` - RuPay (starts with 60, 6521, 6522) ✅ *Logo included*
+- `troy` - Troy (starts with 9792) - Turkey specific ✅ *Logo included*
+- `electron` - Visa Electron (starts with 4026, 417500, 4405, 4508, 4844, 4913, 4917) ✅ *Uses Visa logo*
 - `unknown` - Default card type
+
+**Note:** Cards without logos will display only the chip and card information.
 
 ## Hooks
 

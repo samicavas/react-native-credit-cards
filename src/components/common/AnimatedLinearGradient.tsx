@@ -10,6 +10,7 @@ import { cardThemes } from '../../utils/cardThemes';
 
 interface AnimatedLinearGradientProps {
   cardType: CardType;
+  previousCardType?: CardType;
   animationProgress: SharedValue<number>;
   customColors?: {
     start: string;
@@ -46,6 +47,7 @@ try {
 
 export const AnimatedLinearGradient: React.FC<AnimatedLinearGradientProps> = ({
   cardType,
+  previousCardType,
   animationProgress,
   customColors,
   start,
@@ -54,21 +56,25 @@ export const AnimatedLinearGradient: React.FC<AnimatedLinearGradientProps> = ({
   children,
 }) => {
   const animatedProps = useAnimatedProps(() => {
-    // Get current theme or use custom colors
+    // Determine source and target colors based on card types
     const currentTheme = cardThemes[cardType];
-    const targetColors = customColors || currentTheme.gradient;
+    const prevTheme = previousCardType ? cardThemes[previousCardType] : cardThemes.unknown;
     
-    // Create smooth transition
+    // If custom colors provided, use them for current card type
+    const targetColors = customColors || currentTheme.gradient;
+    const sourceColors = prevTheme.gradient;
+    
+    // Create smooth transition between previous and current card type
     const startColor = interpolateColor(
       animationProgress.value,
       [0, 1],
-      [cardThemes.unknown.gradient.start, targetColors.start]
+      [sourceColors.start, targetColors.start]
     );
     
     const endColor = interpolateColor(
       animationProgress.value,
       [0, 1],
-      [cardThemes.unknown.gradient.end, targetColors.end]
+      [sourceColors.end, targetColors.end]
     );
 
     return {

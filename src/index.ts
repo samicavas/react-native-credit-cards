@@ -9,7 +9,8 @@ export { AnimatedLinearGradient } from './components/common/AnimatedLinearGradie
 
 // Type exports
 export type { Props as CreditCardFormProps } from './components/creditCardForm/props';
-export type { Props as CreditCardProps, CardType } from './components/creditCard/props';
+// Types
+export type { Props as CreditCardProps, CardType, CustomCardTheme, CardLabels, CardPlaceholders, FlipAnimationConfig } from './components/creditCard/props';
 
 // Utility functions
 export {
