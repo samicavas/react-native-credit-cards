@@ -1,6 +1,6 @@
 {
   "name": "react-native-credit-cards",
-  "version": "2.2.8",
+  "version": "2.3.0",
   "description": "A customizable credit card form component for React Native with card flip animation and validation",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
