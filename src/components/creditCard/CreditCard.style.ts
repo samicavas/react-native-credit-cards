@@ -23,8 +23,7 @@ export const styles = StyleSheet.create({
   },
   logo: {
     height: 40,
-    width: undefined, // Aspect ratio'yu koru
-    maxWidth: 80, // Maksimum genişlik limiti
+    maxWidth: 80,
     marginTop: 16,
   },
   logo2: {
