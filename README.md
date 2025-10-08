@@ -19,9 +19,8 @@
   <h3>🎨 A beautiful and customizable credit card form component for React Native with card flip animation and validation support.</h3>
 </div>
 
-<p align="center">
-  <img src="https://imgur.com/a/qqKPJeZ" width="300" />
-</p>
+![Credit Card Demo](https://i.imgur.com/a/qqKPJeZ.gif)
+
 ## Features
 
 - 🎨 Beautiful credit card UI with flip animation
